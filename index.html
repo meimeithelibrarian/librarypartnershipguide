@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Partnership Guide - PTK Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .quick-nav {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #ff8c00;
+        }
+
+        .quick-nav h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .nav-link {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #1e3c72;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid #e9ecef;
+            text-align: center;
+        }
+
+        .nav-link:hover {
+            background: #1e3c72;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .section {
+            margin-bottom: 30px;
+            background: #f8f9fc;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .section.orange {
+            border-left-color: #ff8c00;
+        }
+
+        .section.blue {
+            border-left-color: #1e3c72;
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .section h3 {
+            color: #28a745;
+            font-size: 1.2rem;
+            margin: 15px 0 10px 0;
+        }
+
+        .email-template {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e0e6ff;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .email-header {
+            background: #f8f9fc;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border-left: 3px solid #ff8c00;
+        }
+
+        .checklist {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            margin: 15px 0;
+        }
+
+        .checklist ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .tip-box {
+            background: #e8f5e8;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .tip-title {
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ff8c00;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .warning-title {
+            color: #ff8c00;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, #1e3c72 0%, #28a745 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .print-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin: 15px 0;
+            transition: background 0.2s;
+        }
+
+        .print-btn:hover {
+            background: #218838;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .two-column, .nav-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .print-btn, .quick-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Library Partnership Guide</h1>
+            <p>PTK Project: Creating Disabled Authors Collections | Anne Springs Close Library</p>
+        </div>
+
+        <div class="content">
+            <button class="print-btn" onclick="window.print()">Print This Guide</button>
+
+            <div class="quick-nav">
+                <h2>Quick Navigation</h2>
+                <div class="nav-grid">
+                    <a href="#research" class="nav-link">Before You Contact</a>
+                    <a href="#templates" class="nav-link">Email Templates</a>
+                    <a href="#info" class="nav-link">Key Information</a>
+                    <a href="#tips" class="nav-link">Professional Tips</a>
+                    <a href="#questions" class="nav-link">Questions to Ask</a>
+                    <a href="#avoid" class="nav-link">What to Avoid</a>
+                </div>
+            </div>
+
+            <div class="section blue" id="research">
+                <h2>Research Before Contacting Libraries</h2>
+                
+                <div class="checklist">
+                    <h3>Find the Right Contact Person</h3>
+                    <ul>
+                        <li>Community Outreach Librarian (best option)</li>
+                        <li>Collection Development Librarian</li>
+                        <li>Branch Manager or Head Librarian</li>
+                        <li>Adult Services Coordinator</li>
+                    </ul>
+                </div>
+
+                <div class="checklist">
+                    <h3>Research Each Library</h3>
+                    <ul>
+                        <li>Visit their website and read their mission statement</li>
+                        <li>Check for existing diversity/inclusion initiatives</li>
+                        <li>Look for community partnership programs</li>
+                        <li>Note their service area and demographics</li>
+                        <li>Review their current events and programming</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-title">Pro Tip:</div>
+                    Start with libraries that already show commitment to diversity and community engagement - they're more likely to be receptive to your project.
+                </div>
+            </div>
+
+            <div class="section orange" id="templates">
+                <h2>Email Templates</h2>
+
+                <h3>Initial Contact Email Template</h3>
+                <div class="email-template">
+                    <div class="email-header">
+                        <strong>Subject:</strong> Community Partnership Proposal - Disabled Authors Collection Initiative
+                    </div>
+                    
+                    Dear [Name/Title],<br><br>
+
+                    My name is [Your Name], and I am a member of Phi Theta Kappa Honor Society at York Technical College. I am reaching out regarding a community service project that could benefit your library patrons.<br><br>
+
+                    Our PTK chapter is working to create dedicated sections featuring works by disabled authors in local libraries. This initiative aims to increase representation and provide your community with access to diverse voices and perspectives that are often underrepresented in traditional collections.<br><br>
+
+                    <strong>What we're proposing:</strong><br>
+                    • A curated collection of books by disabled authors across various genres<br>
+                    • [Specify scope: e.g., 25-50 books for adults/teens/children]<br>
+                    • Promotional materials highlighting the collection<br>
+                    • [Any additional support you're offering]<br><br>
+
+                    <strong>Our timeline:</strong> [Insert your project timeline]<br><br>
+
+                    We believe this aligns with [Library Name]'s commitment to [mention something specific from their mission/programs]. Before developing a formal proposal, I would appreciate the opportunity to discuss this initiative with you and learn about your library's partnership process.<br><br>
+
+                    Would you be available for a brief phone call or meeting in the next two weeks? I'm happy to work around your schedule.<br><br>
+
+                    Thank you for your time and consideration. I look forward to hearing from you.<br><br>
+
+                    Best regards,<br>
+                    [Your Full Name]<br>
+                    [Your Title/Role] - Phi Theta Kappa Honor Society<br>
+                    York Technical College<br>
+                    [Your Email]<br>
+                    [Your Phone Number]
+                </div>
+
+                <h3>Follow-Up Email Template (1 Week Later)</h3>
+                <div class="email-template">
+                    <div class="email-header">
+                        <strong>Subject:</strong> Following up: Disabled Authors Collection Partnership Proposal
+                    </div>
+                    
+                    Dear [Name],<br><br>
+
+                    I hope this message finds you well. I wanted to follow up on my email from [date] regarding our PTK project to create disabled authors collections in local libraries.<br><br>
+
+                    I understand you likely have a busy schedule, and I wanted to reiterate that we're flexible with timing and approach. If a partnership isn't possible at this time, I would also appreciate any guidance you might have about other libraries in the area who might be interested in this type of community initiative.<br><br>
+
+                    Please let me know if you need any additional information about our project, or if there's a better time to reconnect about this opportunity.<br><br>
+
+                    Thank you for your consideration.<br><br>
+
+                    Best regards,<br>
+                    [Your Name]<br>
+                    [Contact Information]
+                </div>
+
+                <h3>Thank You Email Template</h3>
+                <div class="email-template">
+                    <div class="email-header">
+                        <strong>Subject:</strong> Thank you - Disabled Authors Collection Discussion
+                    </div>
+                    
+                    Dear [Name],<br><br>
+
+                    Thank you for taking the time to speak with me about our disabled authors collection initiative. I appreciate your insights about [mention specific feedback they gave].<br><br>
+
+                    [If they said yes:] I'm excited to move forward with this partnership and will [mention next steps you discussed].<br><br>
+
+                    [If they said no:] I understand that this initiative isn't the right fit for [Library Name] at this time. Thank you for your honesty and for [mention any referrals or advice they provided].<br><br>
+
+                    [If they need more information:] As requested, I've attached [additional materials]. Please let me know if you need anything else as you consider this partnership.<br><br>
+
+                    Thank you again for your time and expertise.<br><br>
+
+                    Best regards,<br>
+                    [Your Name]
+                </div>
+            </div>
+
+            <div class="section" id="info">
+                <h2>Essential Information to Include</h2>
+
+                <div class="two-column">
+                    <div class="checklist">
+                        <h3>Project Details</h3>
+                        <ul>
+                            <li>Clear description of disabled authors collection</li>
+                            <li>Proposed number of books</li>
+                            <li>Target age groups (adult, teen, children)</li>
+                            <li>Genre variety you're planning</li>
+                            <li>Physical vs. digital collection preferences</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="checklist">
+                        <h3>Partnership Structure</h3>
+                        <ul>
+                            <li>What PTK will provide/fund</li>
+                            <li>What you're asking from the library</li>
+                            <li>Timeline and key milestones</li>
+                            <li>Ongoing maintenance responsibilities</li>
+                            <li>Evaluation/success metrics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="checklist">
+                    <h3>Your Credibility Factors</h3>
+                    <ul>
+                        <li>PTK Honor Society affiliation</li>
+                        <li>York Technical College partnership</li>
+                        <li>Community service mission</li>
+                        <li>Academic research backing your project</li>
+                        <li>Support from library professionals (mention Anne Springs Close Library)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section blue" id="tips">
+                <h2>Professional Communication Tips</h2>
+
+                <div class="tip-box">
+                    <div class="tip-title">Email Best Practices:</div>
+                    Use professional email address, clear subject lines, and formal salutations. Keep initial emails concise but informative.
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-title">Follow-Up Timeline:</div>
+                    Wait one week for initial follow-up, then two weeks for second follow-up. After that, respect their decision.
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-title">Be Prepared for "No":</div>
+                    Not every library will be interested. Ask for referrals to other libraries or suggestions for timing.
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-title">Offer Flexibility:</div>
+                    Be open to modifications in scope, timeline, or approach based on their feedback and capabilities.
+                </div>
+            </div>
+
+            <div class="section orange" id="questions">
+                <h2>Questions to Ask Libraries</h2>
+
+                <div class="checklist">
+                    <h3>Process & Partnership Questions</h3>
+                    <ul>
+                        <li>What's your process for new collection initiatives?</li>
+                        <li>Do you have established community partnership protocols?</li>
+                        <li>What approval process would this need to go through?</li>
+                        <li>What timeline works best for your planning cycles?</li>
+                    </ul>
+                </div>
+
+                <div class="checklist">
+                    <h3>Community & Impact Questions</h3>
+                    <ul>
+                        <li>What kind of community input do you typically seek?</li>
+                        <li>How do you measure success for new collections?</li>
+                        <li>Are there similar initiatives you've done before?</li>
+                        <li>What marketing/promotion support could you provide?</li>
+                    </ul>
+                </div>
+
+                <div class="checklist">
+                    <h3>Practical Implementation Questions</h3>
+                    <ul>
+                        <li>Do you have preferred book vendors or selection criteria?</li>
+                        <li>How do you handle special collections or displays?</li>
+                        <li>Are there cataloging or processing requirements?</li>
+                        <li>Would you prefer physical donation or funding for purchases?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" id="avoid">
+                <h2>What to Avoid</h2>
+
+                <div class="warning-box">
+                    <div class="warning-title">Don't Assume They Need This:</div>
+                    Lead with benefits to their community, not assumptions about gaps in their collection.
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">Avoid Overly Casual Communication:</div>
+                    Use professional language and formal email structure, even if the librarian seems friendly.
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">Don't Bypass Proper Channels:</div>
+                    Work within their established processes rather than trying to expedite or shortcut procedures.
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">Avoid Making Demands:</div>
+                    Frame everything as requests and be open to their suggestions and limitations.
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">Don't Take Rejection Personally:</div>
+                    Many factors influence library decisions. A "no" doesn't reflect on your project's value.
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <h2>Need Support? Contact Your Library Mentor</h2>
+                <p><strong>Meilis White, Sr. Instruction and Outreach Librarian</strong></p>
+                <p>Anne Springs Close Library | York Technical College</p>
+                <p>Email: mwhite@yorktech.edu</p>
+                <p>Available for consultation on outreach strategies and professional communication</p>
+            </div>
+
+            <div class="section blue">
+                <h2>Success Checklist</h2>
+                <div class="checklist">
+                    <h3>Before Sending Any Email</h3>
+                    <ul>
+                        <li>Research the library and find the right contact</li>
+                        <li>Customize the template with specific details</li>
+                        <li>Proofread for spelling and grammar</li>
+                        <li>Include all your contact information</li>
+                        <li>Set calendar reminders for follow-up</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
